@@ -2,7 +2,7 @@
   "outDir": "dist",
   "pagesDir": "src",
   "route": {
-    "manifest": "pages.json"
+    "configPath": "pages.json"
   },
   "state": {
     "outDir": "state",
@@ -11,8 +11,7 @@
   "server": {
     "port": 3000,
     "host": "localhost",
-    "adapter": "express",
-    "manifest": "server.json"
+    "adapter": "express"
   },
   "ignore": [
     "index.html",
