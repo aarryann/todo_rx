@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+cd "$repo_root"
+
+if ! command -v pnpm >/dev/null 2>&1; then
+  echo "Todo RX pre-push requires pnpm. Install pnpm, then retry the push." >&2
+  exit 1
+fi
+
+pnpm lint
+pnpm test
+pnpm build
