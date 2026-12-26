@@ -1,0 +1,29 @@
+{
+  "outDir": "dist-plugin",
+  "pagesDir": "src",
+  "route": {
+    "configPath": "pages.json"
+  },
+  "state": {
+    "outDir": "state",
+    "publicPath": "/__mrx_state__"
+  },
+  "server": {
+    "port": 0,
+    "host": "127.0.0.1",
+    "adapter": "node-http",
+    "clientRuntime": "host"
+  },
+  "ignore": [
+    "index.html",
+    "board/profile.html",
+    "todo/todo.html",
+    "jira/ignore_index1.html"
+  ],
+  "assets": [
+    { "data": ["src/data/todos.json", "src/data/board.json"] },
+    { "board": ["src/board/data.json"] },
+    { "jira": ["src/board/data.json"] }
+  ],
+  "sharedComponentPaths": ["./src/components"]
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "todo-rx",
+  "name": "Todo RX",
+  "version": "1.0.0",
+  "description": "A MicroRX example plugin for CLAW.",
+  "entry": "board/index.html",
+  "runtime": {
+    "type": "microrx",
+    "configPath": "server.json",
+    "worker": "dedicated"
+  }
+}

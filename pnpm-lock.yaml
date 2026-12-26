@@ -4,9 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  microrx: link:../../Library/pnpm/global/5/node_modules/microrx
-
 importers:
 
   .:
@@ -21,8 +18,8 @@ importers:
         specifier: ^5.6.2
         version: 5.6.2
       microrx:
-        specifier: link:../../Library/pnpm/global/5/node_modules/microrx
-        version: link:../../Library/pnpm/global/5/node_modules/microrx
+        specifier: link:../microrx
+        version: link:../microrx
     devDependencies:
       '@unocss/cli':
         specifier: ^66.5.10

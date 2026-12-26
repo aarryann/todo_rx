@@ -11,7 +11,9 @@ todo_rx is a MicroRX application with web build/serve scripts, board and todo pa
 ## Current implementation snapshot
 
 - `microrx.json` configures source pages, route output, state output, and assets.
-- `package.json` has MicroRX compile, UnoCSS, build, and Node server scripts.
+- `package.json` has separate web and CLAW plugin build targets. MicroRX generates `server.mjs` for the web build; the plugin build emits `server.json` for Congo's host-managed Node HTTP worker and does not include an app-owned server entry or a duplicate CSR runtime.
+- Previous hand-written SSR servers are preserved under `archive/`; active web and plugin outputs are generated from `microrx.json` and `microrx.plugin.json` by the installed MicroRX CLI.
+- The MicroRX dependency is a local `link:../microrx`; avoid machine-specific global pnpm overrides. Merrimack's `package:publish` consumes `dist-plugin/` to create the ZIP and integrity metadata.
 - `tests/staticload.test.js` covers staticload compilation.
 - `tests/e2e/board.spec.js` covers the board page title. `tests/ManualTests.md` contains manual parser synchronization checks.
 - No CLAW plugin manifest or deployment script was found at the project root during setup. The app's plugin build/deployment flow remains planned.

@@ -8,11 +8,11 @@ import { fileURLToPath } from "node:url";
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
 
 test("build emits configured pages, route metadata, styles, and assets", async () => {
-  execFileSync(path.join(projectRoot, "node_modules/.bin/microrx"), ["--clean"], {
+  execFileSync(process.execPath, [path.join(projectRoot, "node_modules/microrx/dist/compiler/cli.js"), "--clean"], {
     cwd: projectRoot,
     stdio: "pipe",
   });
-  execFileSync(path.join(projectRoot, "node_modules/.bin/unocss"), [
+  execFileSync(process.execPath, [path.join(projectRoot, "node_modules/@unocss/cli/bin/unocss.mjs"),
     "src/**/*.{html,rx,js,ts}", "-c", "./uno.config.ts", "-o", "dist/uno.css",
   ], { cwd: projectRoot, stdio: "pipe" });
 
