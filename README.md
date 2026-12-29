@@ -84,15 +84,26 @@ pnpm run package:publish -- \
   --base-url http://127.0.0.1:8787/artifacts
 ```
 
-The publisher checks that `manifest.json` ID/version match the command and that the entry and icon (if present) refer to files in the payload. It writes a ZIP, a per-file package manifest, and a catalog-ready package record under `merrimack/artifacts/todo-rx/1.0.0/any/any/`. The input directory stays available for rebuilding. A package record is not automatically added to a catalog.
+The publisher checks that `manifest.json` ID/version match the command and that the entry and icon (if present) refer to files in the payload. It writes a ZIP, a per-file package manifest, and a catalog-ready package record under `merrimack/artifacts/todo-rx/1.0.0/universal/`. The input directory stays available for rebuilding. A package record is not automatically added to a catalog.
 
 ## Current integration boundary
 
-The web target can run through its generated `server.mjs`. The plugin target is an artifact build only: Congo validates MicroRX runtime declarations but does not yet start a worker or install marketplace packages. The generated plugin is therefore ready for package and host integration work, not an end-to-end launch in the current Congo build.
+The web target can run through its generated `server.mjs`. The plugin target stages an artifact for Congo’s dedicated MicroRX worker. Building the payload does not verify installation or native launch. Test those steps with the corresponding Congo and Merrimack revisions.
 
 ## Project notes
 
 - Source pages and app data live under `src/`.
 - `tests/build.test.mjs` checks the web output; `tests/plugin-build.test.mjs` checks the host-managed payload.
-- Feature status and exact test references are in [PROJECT-FEATURES.md](./PROJECT-FEATURES.md).
-- The project architecture and cross-project links are in [PROJECT-CONTEXT.md](./PROJECT-CONTEXT.md).
+- Feature status and exact test references are in [Feature register](docs/feature-register.md).
+- The project architecture and cross-project links are in [Product context](docs/product-context.md).
+
+
+## Project records
+
+- [Agent instructions](AGENTS.md) describe the development workflow.
+- [Product context](docs/product-context.md) explains scope and ownership.
+- [Architecture](docs/architecture.md) records system boundaries.
+- [Design notes](docs/design/README.md) describe contracts and proposals.
+- [Roadmap](docs/roadmap.md) sequences milestones.
+- [Feature register](docs/feature-register.md) tracks acceptance criteria and evidence.
+- [Session handoff](docs/handoff.md) records the latest checkpoint.
